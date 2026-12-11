@@ -1,1 +1,13 @@
-# detection-rules
+# Detection Rules
+
+A library of threat detection rules written in Sigma, an open format that works across SIEM platforms. Each rule is mapped to a MITRE ATT&CK technique and documents what it detects and its known false positives.
+
+## Rules
+
+| Rule | ATT&CK technique | Log source |
+| --- | --- | --- |
+| Suspicious Encoded PowerShell Command | T1059.001 | Windows process creation |
+
+## About
+
+Built by Larry Warren, an incident response and security operations professional. New rules are added regularly.
