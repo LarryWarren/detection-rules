@@ -1,5 +1,7 @@
 # Detection Rules
 
+![Validate Sigma rules](https://github.com/LarryWarren/detection-rules/actions/workflows/validate.yml/badge.svg)
+
 A library of threat detection rules written in Sigma, an open format that works across SIEM platforms. Each rule is mapped to a MITRE ATT&CK technique and documents what it detects and its known false positives.
 
 ## Rules
