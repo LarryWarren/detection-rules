@@ -1,0 +1,19 @@
+title: New Local User Account Created
+id: 1f6b9e34-7a25-4c81-b3d0-8e9f0a1b2c38
+status: experimental
+description: Detects creation of a new local user account, which attackers do to keep access to a compromised system.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Help desk and administrators creating accounts through normal processes
+level: low

@@ -17,7 +17,12 @@ A library of threat detection rules written in Sigma, an open format that works 
 | New Windows Service Created With Sc | T1543.003 | Windows process creation |
 | Office Application Launching a Command Shell | T1204.002 | Windows process creation |
 | Remote Execution With PsExec | T1569.002 | Windows process creation |
+| New Local User Account Created | T1136.001 | Windows Security event log |
+
+## Coverage
+
+Ten rules across six MITRE ATT&CK tactics: execution, persistence, defense evasion, credential access, lateral movement, and impact. Every rule is validated automatically with GitHub Actions on each change.
 
 ## About
 
-Built by Larry Warren, an incident response and security operations professional. New rules are added regularly.
+Built by Larry Warren, an incident response and security operations professional.
