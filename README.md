@@ -15,6 +15,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | Scheduled Task Created From Command Line | T1053.005 | Windows process creation |
 | LSASS Memory Dump Attempt | T1003.001 | Windows process creation |
 | New Windows Service Created With Sc | T1543.003 | Windows process creation |
+| Office Application Launching a Command Shell | T1204.002 | Windows process creation |
 
 ## About
 
