@@ -10,6 +10,8 @@ A library of threat detection rules written in Sigma, an open format that works 
 | --- | --- | --- |
 | Suspicious Encoded PowerShell Command | T1059.001 | Windows process creation |
 | User Added to Local Administrators Group | T1098 | Windows process creation |
+| Windows Event Log Cleared With Wevtutil | T1070.001 | Windows process creation |
+| Volume Shadow Copies Deleted | T1490 | Windows process creation |
 
 ## About
 
