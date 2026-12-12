@@ -14,6 +14,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | Volume Shadow Copies Deleted | T1490 | Windows process creation |
 | Scheduled Task Created From Command Line | T1053.005 | Windows process creation |
 | LSASS Memory Dump Attempt | T1003.001 | Windows process creation |
+| New Windows Service Created With Sc | T1543.003 | Windows process creation |
 
 ## About
 
