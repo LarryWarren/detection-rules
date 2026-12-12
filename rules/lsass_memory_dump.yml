@@ -1,0 +1,27 @@
+title: LSASS Memory Dump Attempt
+id: 8c5e2b90-1d47-4a63-b7f8-3e9a0c1d2f56
+status: experimental
+description: Detects common command lines used to dump the memory of the LSASS process, which attackers do to steal credentials.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_procdump:
+    Image|endswith:
+      - '\procdump.exe'
+      - '\procdump64.exe'
+    CommandLine|contains: 'lsass'
+  selection_comsvcs:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains|all:
+      - 'comsvcs'
+      - 'MiniDump'
+  condition: 1 of selection_*
+falsepositives:
+  - Rare. Administrators troubleshooting LSASS with approved tools
+level: high
