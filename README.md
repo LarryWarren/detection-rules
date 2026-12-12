@@ -12,6 +12,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | User Added to Local Administrators Group | T1098 | Windows process creation |
 | Windows Event Log Cleared With Wevtutil | T1070.001 | Windows process creation |
 | Volume Shadow Copies Deleted | T1490 | Windows process creation |
+| Scheduled Task Created From Command Line | T1053.005 | Windows process creation |
 
 ## About
 
