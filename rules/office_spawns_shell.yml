@@ -1,0 +1,30 @@
+title: Office Application Launching a Command Shell
+id: 5b3e8c17-4a92-4d06-8e71-9c0d1e2f3a47
+status: experimental
+description: Detects a Microsoft Office application starting a command shell or script host, a common result of opening a malicious document.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Legitimate Office macros or add-ins that run scripts
+level: high
