@@ -1,0 +1,22 @@
+title: New Windows Service Created With Sc
+id: 2d7f4a68-9e15-4c32-a0b9-5f6c7d8e9a10
+status: experimental
+description: Detects the sc tool being used to create a new Windows service, a common way attackers keep access and run code with high privileges.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains|all:
+      - 'create'
+      - 'binpath'
+  condition: selection
+falsepositives:
+  - Software installers and administrators creating legitimate services
+level: medium
