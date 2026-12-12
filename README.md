@@ -13,6 +13,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | Windows Event Log Cleared With Wevtutil | T1070.001 | Windows process creation |
 | Volume Shadow Copies Deleted | T1490 | Windows process creation |
 | Scheduled Task Created From Command Line | T1053.005 | Windows process creation |
+| LSASS Memory Dump Attempt | T1003.001 | Windows process creation |
 
 ## About
 
