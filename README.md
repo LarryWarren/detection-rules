@@ -7,6 +7,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | Rule | ATT&CK technique | Log source |
 | --- | --- | --- |
 | Suspicious Encoded PowerShell Command | T1059.001 | Windows process creation |
+| User Added to Local Administrators Group | T1098 | Windows process creation |
 
 ## About
 
