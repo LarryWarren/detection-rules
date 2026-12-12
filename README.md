@@ -16,6 +16,7 @@ A library of threat detection rules written in Sigma, an open format that works 
 | LSASS Memory Dump Attempt | T1003.001 | Windows process creation |
 | New Windows Service Created With Sc | T1543.003 | Windows process creation |
 | Office Application Launching a Command Shell | T1204.002 | Windows process creation |
+| Remote Execution With PsExec | T1569.002 | Windows process creation |
 
 ## About
 
