@@ -1,0 +1,24 @@
+title: Remote Execution With PsExec
+id: 7e4a1d59-3c86-4b20-9d15-6a7b8c9d0e23
+status: experimental
+description: Detects the PsExec tool or its remote service running, which attackers use to execute commands on other computers and move through a network.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.execution
+  - attack.lateral-movement
+  - attack.t1569.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_client:
+    Image|endswith:
+      - '\psexec.exe'
+      - '\psexec64.exe'
+  selection_service:
+    Image|endswith: '\psexesvc.exe'
+  condition: 1 of selection_*
+falsepositives:
+  - Administrators using PsExec for legitimate remote management
+level: medium
