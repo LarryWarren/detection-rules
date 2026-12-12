@@ -1,0 +1,27 @@
+title: Volume Shadow Copies Deleted
+id: 4e8f1a27-6b93-4d5c-8a70-2f3b4c5d6e71
+status: experimental
+description: Detects deletion of Windows volume shadow copies, a step ransomware takes to stop victims restoring files.
+author: Larry Warren
+date: 2026-12-12
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_vssadmin:
+    Image|endswith: '\vssadmin.exe'
+    CommandLine|contains|all:
+      - 'delete'
+      - 'shadows'
+  selection_wmic:
+    Image|endswith: '\wmic.exe'
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  condition: 1 of selection_*
+falsepositives:
+  - Backup software or administrators managing disk space
+level: high
